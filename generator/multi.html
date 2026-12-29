@@ -1,0 +1,90 @@
+<!doctype html><meta charset=utf8><style>
+body{margin:0;background:#fff;width:1080px;height:1920px;overflow:hidden;font-family:Fredoka,'Baloo 2',Poppins,sans-serif}
+svg{position:absolute;left:0;top:0}</style><div id=r></div><script>
+const defs=`<defs>
+<linearGradient id=red x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#8a4a22"/><stop offset=.4 stop-color="#cf7d3f"/><stop offset=.72 stop-color="#edb98a"/><stop offset=1 stop-color="#fdf3e8"/></linearGradient>
+<linearGradient id=snk x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#5f6a35"/><stop offset=.35 stop-color="#b9b36b"/><stop offset=.6 stop-color="#e6e2c0"/><stop offset=1 stop-color="#ffffff"/></linearGradient>
+<linearGradient id=trp x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#24485c"/><stop offset=.25 stop-color="#7f9fae"/><stop offset=.55 stop-color="#d9e4e8"/><stop offset=1 stop-color="#f6fafb"/></linearGradient>
+<linearGradient id=bas x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color='#3f5a26'/><stop offset=.45 stop-color='#8ba656'/><stop offset=.75 stop-color='#d5dfae'/><stop offset=1 stop-color='#fff'/></linearGradient><linearGradient id=gold x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#fff0a8"/><stop offset=.45 stop-color="#d9a21f"/><stop offset=1 stop-color="#8a5c08"/></linearGradient>
+<linearGradient id=silver x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#fff"/><stop offset=.5 stop-color="#aeb9c0"/><stop offset=1 stop-color="#5d6a72"/></linearGradient>
+<linearGradient id=shade x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#fff" stop-opacity=.35 /><stop offset=.35 stop-color="#fff" stop-opacity=0 /><stop offset=1 stop-color="#000" stop-opacity=.22 /></linearGradient>
+<pattern id=sc width=20 height=16 patternUnits=userSpaceOnUse><path d="M20 0Q8 0 8 8Q8 16 20 16M10 -8Q-2 -8 -2 0Q-2 8 10 8M10 8Q-2 8 -2 16Q-2 24 10 24" fill=none stroke="#3a2412" stroke-opacity=.28 stroke-width=1.5 /></pattern>
+<pattern id=scb width=40 height=34 patternUnits=userSpaceOnUse><path d="M40 0Q16 0 16 17Q16 34 40 34M20 -17Q-4 -17 -4 0Q-4 17 20 17M20 17Q-4 17 -4 34Q-4 51 20 51" fill="#fff" fill-opacity=.12 stroke="#27485a" stroke-opacity=.42 stroke-width=2 /></pattern></defs>`;
+// fin: fan of rays between base line and tip curve
+function fin(b0,b1,tips,fill,ray){ // tips: list of points from b0 side to b1 side
+ const p=[b0,...tips,b1];let d='M'+p.map(q=>q.join(' ')).join('L')+'Z',s='';const n=14;
+ const at=u=>{const x=u*(tips.length-1),i=Math.min(tips.length-2,Math.floor(x)),f=x-i;return[tips[i][0]+(tips[i+1][0]-tips[i][0])*f,tips[i][1]+(tips[i+1][1]-tips[i][1])*f]};
+ for(let i=0;i<=n;i++){const u=i/n,a=[b0[0]+(b1[0]-b0[0])*u,b0[1]+(b1[1]-b0[1])*u],t=at(u);s+=`M${a}L${t}`}
+ return `<path d="${d}" fill="${fill}" stroke="${ray}" stroke-width=3 stroke-linejoin=round /><path d="${s}" stroke="${ray}" stroke-opacity=.6 stroke-width=2 fill=none />`}
+const eye=(x,y,r,c)=>`<circle cx=${x} cy=${y} r=${r} fill="${c}" stroke="#2a1a0c" stroke-width=3 /><circle cx=${x} cy=${y} r=${r*.55} fill="#0b0b0b"/><circle cx=${x+r*.25} cy=${y-r*.3} r=${r*.2} fill="#fff"/>`;
+const F={
+bass(w){const B="M150 194C250 128 380 84 530 88C660 92 770 130 846 172C862 182 866 200 852 216C800 262 700 290 560 290C400 288 250 252 150 228Z";
+return `<g transform="translate(155 208) scale(${w} 1) translate(-155 -208)">${fin([158,190],[158,232],[[58,104],[36,118],[62,208],[36,306],[60,316]],'#6f8a45','#33451c')}</g>
+${fin([420,96],[600,98],[[424,52],[470,36],[540,44],[596,76]],'#6f8a45','#33451c')}${fin([260,150],[400,104],[[240,96],[290,52],[350,46],[396,78]],'#7f9a50','#33451c')}
+${fin([280,258],[372,278],[[252,320],[292,342],[346,322]],'#9db06a','#33451c')}${fin([550,290],[624,286],[[512,344],[552,356],[600,340]],'#a9ba78','#33451c')}
+<path d="${B}" fill="url(#bas)"/><path d="${B}" fill="url(#sc)"/><path d="M170 208C300 186 340 214 400 190C450 176 500 206 560 186C610 174 640 196 690 184" fill=none stroke="#26331a" stroke-width=24 stroke-opacity=.8 stroke-linecap=round /><path d="${B}" fill=none stroke="#2c3b18" stroke-width=4 />
+<path d="M690 108C656 156 660 226 706 270" fill=none stroke="#2c3b18" stroke-width=4 /><path d="M860 200Q800 210 752 236" fill=none stroke="#1f2b10" stroke-width=6 stroke-linecap=round />
+${fin([650,214],[650,244],[[564,206],[552,232],[580,262]],'#b3c283','#33451c')}${eye(782,168,16,'#d9a52e')}`},
+redfish(w){const B="M150 190C240 130 380 92 540 92C680 92 775 120 838 178C860 200 856 226 832 238C770 262 700 274 560 274C400 274 250 246 150 226Z";
+return `<g transform="translate(155 208) scale(${w} 1) translate(-155 -208)">${fin([158,186],[158,230],[[60,96],[34,110],[44,208],[34,300],[62,312]],'#c77a45','#6b3514')}</g>
+${fin([395,108],[560,94],[[380,60],[420,34],[470,26],[520,44],[566,82]],'#b0683a','#6b3514')}${fin([215,154],[390,112],[[196,112],[240,80],[310,62],[376,66]],'#c98552','#6b3514')}
+${fin([290,250],[380,264],[[262,318],[300,336],[352,318]],'#e9a878','#8f4c22')}${fin([560,272],[640,268],[[520,338],[560,352],[606,336]],'#eeb58a','#8f4c22')}
+<path d="${B}" fill="url(#red)"/><path d="${B}" fill="url(#sc)"/><path d="${B}" fill=none stroke="#5a2f14" stroke-width=4 />
+<path d="M690 118C660 160 662 220 704 262C760 262 800 250 832 238C856 226 860 200 838 178C800 142 750 124 690 118Z" fill="#c4743a" fill-opacity=.75 /><path d="M690 122C660 160 664 220 704 260" fill=none stroke="#5a2f14" stroke-width=4 />
+<circle cx=196 cy=186 r=17 fill="#17100b"/><circle cx=196 cy=186 r=22 fill=none stroke="#fbe6cd" stroke-width=3 />
+${fin([650,206],[650,234],[[560,196],[548,220],[572,254]],'#f0b98c','#8f4c22')}
+<path d="M838 226Q800 234 780 222" fill=none stroke="#4a230d" stroke-width=5 stroke-linecap=round />${eye(776,172,17,'#e8b53a')}`},
+snook(w){const B="M150 196C250 158 360 118 500 108C600 104 690 134 760 164C800 180 846 186 872 196C884 204 878 214 862 218C800 240 720 262 560 264C400 264 250 240 150 224Z";
+return `<g transform="translate(155 208) scale(${w} 1) translate(-155 -208)">${fin([156,194],[156,226],[[56,92],[30,96],[92,208],[30,318],[58,320]],'#e3c33d','#8a7212')}</g>
+${fin([440,116],[560,110],[[424,70],[468,26],[500,36],[566,96]],'#c9b84a','#6d6316')}${fin([270,154],[390,122],[[246,120],[300,70],[352,72],[398,106]],'#dcc548','#7c6c14')}
+${fin([290,246],[372,258],[[262,304],[300,342],[330,330]],'#ecca3a','#8a7212')}${fin([540,264],[612,260],[[500,322],[536,340],[584,322]],'#f0cf43','#8a7212')}
+<path d="${B}" fill="url(#snk)"/><path d="${B}" fill="url(#sc)"/><path d="${B}" fill=none stroke="#4b4a22" stroke-width=4 />
+<path d="M680 178C560 168 420 190 84 208" fill=none stroke="#15130c" stroke-width=9 stroke-linecap=round />
+<path d="M700 140C672 176 676 222 712 250" fill=none stroke="#4b4a22" stroke-width=4 /><path d="M874 200Q826 206 792 222" fill=none stroke="#3b3a18" stroke-width=5 stroke-linecap=round />
+${fin([660,212],[660,238],[[574,208],[562,228],[588,256]],'#f2d65a','#8a7212')}${eye(778,184,14,'#f0cb3a')}`},
+tarpon(w){const B="M150 194C250 140 380 92 540 90C670 90 780 122 846 158C862 170 862 180 852 192C820 232 720 282 560 284C400 284 250 246 150 226Z";
+return `<g transform="translate(155 208) scale(${w} 1) translate(-155 -208)">${fin([158,190],[158,230],[[44,50],[18,46],[98,210],[18,366],[46,364]],'#8fa6b0','#38505c')}</g>
+${fin([420,100],[530,92],[[280,120],[392,64],[430,18],[486,30],[540,84]],'#7f98a4','#38505c')}
+${fin([260,246],[390,272],[[196,330],[262,322],[320,326],[384,300]],'#a5b8c0','#38505c')}${fin([520,284],[590,282],[[486,336],[520,350],[566,330]],'#b5c5cc','#4a616c')}
+<path d="${B}" fill="url(#trp)"/><path d="${B}" fill="url(#scb)"/><path d="${B}" fill=none stroke="#274351" stroke-width=4 />
+<path d="M696 112C664 160 668 220 716 254C780 232 826 218 852 192C862 180 862 170 846 158C800 134 750 118 696 112Z" fill="#cddbe1"/><path d="M696 112C664 160 668 220 716 254" fill=none stroke="#274351" stroke-width=4 />
+<path d="M850 160Q816 186 790 222" fill=none stroke="#274351" stroke-width=6 stroke-linecap=round />${fin([664,232],[676,256],[[572,258],[572,280],[612,290]],'#b9c9d0','#4a616c')}${eye(772,166,22,'#e9e2b8')}`}};
+const hook=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" fill=none stroke="#4a4f55" stroke-width=4 stroke-linecap=round><circle r=5 /><path d="M0 5V30Q0 46 -14 44Q-24 42 -23 28M0 30Q0 46 14 44Q24 42 23 28"/></g>`;
+const L={ // each ~300x130, center 0,0
+minnow:(a,b,c)=>`${hook(-45,24)}${hook(60,20)}<path d="M-130 0C-80 -44 60 -44 128 -6C60 30 -70 36 -130 0Z" fill="${b}" stroke="#333" stroke-width=3 /><path d="M-130 0C-80 -44 60 -44 128 -6C40 -12 -60 -8 -130 0Z" fill="${a}"/>${[-60,-30,0,30].map(x=>`<path d="M${x} -26L${x-8} 10" stroke="${c}" stroke-width=7 />`).join('')}<path d="M-130 0C-80 -44 60 -44 128 -6C60 30 -70 36 -130 0Z" fill="url(#shade)"/>${eye(94,-8,10,'#ffd23a')}<path d="M118 6L146 34L128 38Z" fill="#cfe6ee" stroke="#6d8b96" stroke-width=2 />`,
+walker:(a,b)=>`${hook(-50,20)}${hook(56,20)}<path d="M-128 0C-90 -34 70 -40 126 -14Q136 0 126 12C70 32 -90 28 -128 0Z" fill="${b}" stroke="#333" stroke-width=3 /><path d="M-128 0C-90 -34 70 -40 126 -14Q130 -4 124 -2Z" fill="${a}"/><path d="M-128 0C-90 -34 70 -40 126 -14Q136 0 126 12C70 32 -90 28 -128 0Z" fill="url(#shade)"/>${eye(98,-6,10,'#ff5a4a')}`,
+popper:(a,b)=>`${hook(-20,24)}${hook(62,26)}<path d="M-90 0Q-120 -30 -150 -22M-90 0Q-124 0 -156 0M-90 0Q-120 30 -150 24" stroke="#d33" stroke-width=6 fill=none /><path d="M-92 0C-60 -30 40 -46 112 -38Q92 0 116 34C40 40 -60 28 -92 0Z" fill="${b}" stroke="#333" stroke-width=3 /><path d="M-92 0C-60 -30 40 -46 112 -38Q100 -10 102 -2Z" fill="${a}"/><path d="M-92 0C-60 -30 40 -46 112 -38Q92 0 116 34C40 40 -60 28 -92 0Z" fill="url(#shade)"/>${eye(72,-10,11,'#ffd23a')}`,
+spoon:(g)=>`${hook(-110,4)}<ellipse cx=0 cy=0 rx=106 ry=36 fill="url(#${g})" stroke="#5b4210" stroke-width=3 /><ellipse cx=14 cy=-10 rx=66 ry=10 fill="#fff" opacity=.5 /><circle cx=118 cy=0 r=11 fill=none stroke="#666" stroke-width=4 />`,
+paddle:(a,b)=>`<path d="M-88 0Q-120 6 -138 -30Q-160 -8 -140 36Q-112 24 -88 8Z" fill="${a}" stroke="#333" stroke-width=3 /><path d="M-98 4C-40 -34 50 -34 100 -6Q96 26 60 28C0 32 -60 20 -98 4Z" fill="${b}" stroke="#333" stroke-width=3 /><path d="M-98 4C-40 -34 50 -34 100 -6C40 -4 -40 0 -98 4Z" fill="${a}"/><path d="M96 0C40 6 10 -20 10 -52Q12 -70 -6 -64Q-18 -58 -14 -44" fill=none stroke="#4a4f55" stroke-width=5 stroke-linecap=round /><circle cx=106 cy=2 r=26 fill="${a}" stroke="#333" stroke-width=3 />${eye(110,-2,9,'#fff')}`,
+bucktail:(a,b)=>`${Array.from({length:22},(_,i)=>`<path d="M60 ${-10+i}Q-30 ${-40+i*4} -${120+(i*37%30)} ${-46+i*4.4}" stroke="${i%3?a:b}" stroke-width=5 fill=none />`).join('')}<path d="M80 0C30 4 -30 -10 -34 -34Q-34 -56 -14 -48" fill=none stroke="#4a4f55" stroke-width=5 stroke-linecap=round /><circle cx=88 cy=0 r=32 fill="${b}" stroke="#333" stroke-width=3 />${eye(96,-4,10,'#fff')}<circle cx=92 cy=-40 r=8 fill=none stroke="#666" stroke-width=4 />`,
+shrimp:(a)=>`<path d="M96 -10Q160 -50 150 -70M96 -6Q170 -20 172 -44" stroke="${a}" stroke-width=3 fill=none />${[-20,0,20,40,60].map(x=>`<path d="M${x} 20Q${x-4} 44 ${x-16} 50" stroke="#a65a3a" stroke-width=4 fill=none />`).join('')}<path d="M110 -4C80 -44 -10 -48 -60 -20C-90 0 -104 22 -108 40L-140 34L-128 58L-96 60C-80 34 -50 20 -20 22C30 30 80 24 110 -4Z" fill="${a}" stroke="#8a4a30" stroke-width=3 />${[-60,-34,-8,18,44].map(x=>`<path d="M${x} -26Q${x+12} 0 ${x+2} 22" stroke="#8a4a30" stroke-opacity=.6 stroke-width=3 fill=none />`).join('')}<circle cx=88 cy=-14 r=6 fill="#111"/>`,
+crab:()=>`${[-1,1].map(s=>[0,1,2].map(i=>`<path d="M${s*60} ${6+i*8}Q${s*(104)} ${-4+i*20} ${s*(112-i*8)} ${30+i*14}" stroke="#4f7a86" stroke-width=7 fill=none stroke-linecap=round />`).join('')+`<path d="M${s*54} -16Q${s*96} -34 ${s*92} -58" stroke="#4a86a8" stroke-width=11 fill=none /><path d="M${s*92} -54Q${s*116} -70 ${s*96} -90Q${s*96} -74 ${s*84} -84Q${s*70} -66 ${s*92} -54Z" fill="#3f8fc4" stroke="#27506a" stroke-width=3 />`).join('')}<path d="M-88 0Q-50 -38 0 -38Q50 -38 88 0Q50 38 0 38Q-50 38 -88 0Z" fill="#7d9a5c" stroke="#3b4d2c" stroke-width=4 /><circle cx=-16 cy=-36 r=6 fill="#111"/><circle cx=16 cy=-36 r=6 fill="#111"/>`};
+const cl=x=>Math.max(0,Math.min(1,x)),out=x=>1-Math.pow(1-cl(x),3),back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const cap=(lines,y,s,k)=>`<g transform="translate(540 ${y}) scale(${k})" text-anchor=middle font-size=${s} font-weight=700 stroke="#000" stroke-width=16 paint-order=stroke stroke-linejoin=round fill="#fff">${lines.map((t,i)=>`<text y=${i*s*1.12}>${t}</text>`).join('')}</g>`;
+
+const P={g:['Gold Spoon',L.spoon('gold')],s:['Silver Spoon',L.spoon('silver')],pt:['Paddle Tail',L.paddle('#5f8f3a','#fbfbe6')],sw:['Big Swimbait',L.paddle('#3c5f78','#eef4f7')],sh:['Shrimp',L.shrimp('#f2b08c')],po:['Topwater Popper',L.popper('#e7402f','#fff')],wa:['Walking Bait',L.walker('#3a3a3a','#e8c56a')],bj:['Bucktail Jig',L.bucktail('#f7f06a','#6ac24a')],mj:['Minnow Jerkbait',L.minnow('#2f8f6a','#eafbe8','#1c4f3c')],cr:['Blue Crab',L.crab()]};
+const n=(k,t)=>[t,P[k][1]];
+const quiz=(f,c1,c2)=>[{title:'guess the fish',f,sil:1,cap:['you have 5 seconds'],count:5,clue:c1,d:5.6},{title:f=='redfish'?'redfish':f,f,cap:c2,d:4.4},{title:f,f,cap:['did you get it?','be honest'],d:2.4}];
+const V={
+'01-guess-snook':quiz('snook','clue: black line on its side',['the black line','gives it away']),
+'02-lure-colors':[{title:'lure color guide',cap:['save this for','your next trip'],l:[n('pt','Clear: natural'),n('bj','Muddy: bright'),n('s','Sunny: flashy'),n('wa','Low light: dark')],top:1,d:9.5},{title:'lure color guide',cap:['which color','works for you?'],l:[n('pt','Clear: natural'),n('bj','Muddy: bright'),n('s','Sunny: flashy'),n('wa','Low light: dark')],top:1,d:2.8}],
+'03-inshore-big-three':[{title:'redfish',f:'redfish',cap:['3 inshore fish','and what they eat'],l:[P.g,P.pt,P.sh,P.po],d:4},{title:'snook',f:'snook',cap:['snook'==0?'':'look for them','around structure'],l:[P.mj,P.bj,P.sh,P.wa],d:4},{title:'tarpon',f:'tarpon',cap:['which one is','your favorite?'],l:[P.cr,P.sw,P.mj,P.bj],d:4.4}],
+'04-one-lure-forever':[{title:'only one lure',cap:['for the rest','of your life'],l:[n('g','1. Spoon'),n('pt','2. Paddle Tail'),n('po','3. Popper'),n('mj','4. Jerkbait'),n('bj','5. Bucktail Jig'),n('wa','6. Walking Bait')],top:1,d:6.5},{title:'only one lure',cap:['comment','your number'],l:[n('g','1. Spoon'),n('pt','2. Paddle Tail'),n('po','3. Popper'),n('mj','4. Jerkbait'),n('bj','5. Bucktail Jig'),n('wa','6. Walking Bait')],top:1,d:3}],
+'05-guess-redfish':quiz('redfish','clue: dark spot near its tail',['that spot near','the tail']),
+'06-three-tips':[{title:'tip 1',f:'bass',cap:['fish early','or late'],sub:['low light gets','a lot of fish feeding'],d:4},{title:'tip 2',f:'snook',cap:['check your','leader'],sub:['if it feels rough,','cut it and retie'],d:4},{title:'tip 3',f:'redfish',cap:['cold water?','slow down'],sub:['fish move less,','so should your lure'],d:4.4}],
+'07-guess-tarpon':quiz('tarpon','clue: huge silver scales',['huge scales and','an upturned mouth']),
+'08-largemouth-baits':[{title:'largemouth bass',f:'bass',cap:['what would','you throw?'],l:[P.pt,P.po,P.wa,P.mj],d:6},{title:'largemouth bass',f:'bass',cap:['my pick is topwater','at sunrise'],l:[P.pt,P.po,P.wa,P.mj],d:4}],
+'09-hardest-fight':[{title:'who fights harder?',f:'redfish',cap:['1. redfish'],d:2.8},{title:'who fights harder?',f:'snook',cap:['2. snook'],d:2.8},{title:'who fights harder?',f:'tarpon',cap:['3. tarpon'],d:2.8},{title:'who fights harder?',f:'bass',cap:['4. largemouth','vote below'],d:3.4}]};
+V['08-largemouth-baits'][1].cap=['try topwater','at sunrise'];V['03-inshore-big-three'][1].cap=['look for them','around structure'];
+const dur=v=>V[v].reduce((a,s)=>a+s.d,0);
+function draw(v,abs){let i=0,t=abs;const S=V[v];while(i<S.length-1&&t>=S[i].d){t-=S[i].d;i++}const s=S[i],pr=S[i-1],same=pr&&pr.f===s.f&&pr.title===s.title||pr&&pr.sil,first=i==0;
+let g='';const p=first||same?1:out(t/.4),bob=Math.sin(abs*2.2)*7;
+g+=`<text x=540 y=240 text-anchor=middle font-size=${s.title.length>16?92:104} font-weight=700 fill="#0a0a0a">${s.title}</text>`;
+let cy=s.top?380:850,ly=s.top?690:1100;
+if(s.f){const y=s.l?290:380;if(!s.l){cy=1010}g+=`<g transform="translate(${36-(1-p)*1000} ${y+bob}) scale(1.13) rotate(${Math.sin(abs*2.2)*.8} 450 200)" ${s.sil?'style="filter:brightness(0)"':''}>${F[s.f](.93+.07*Math.cos(abs*5))}</g>`}
+if(s.count){const c=Math.max(1,Math.ceil(s.count-t)),pu=1+.18*Math.exp(-((t%1)*7));g+=`<text x=540 y=1330 text-anchor=middle font-size=56 font-weight=500 fill="#111">${s.clue}</text><g transform="translate(540 1510) scale(${pu})"><circle r=100 fill="#0f6fd6"/><text y=42 text-anchor=middle font-size=120 font-weight=700 fill="#fff">${c}</text></g>`}
+if(s.sub)g+=s.sub.map((q,z)=>`<text x=540 y=${1300+z*78} text-anchor=middle font-size=60 font-weight=500 fill="#111">${q}</text>`).join('');
+if(s.l){const h=s.top?(s.l.length>4?290:400):250,z=s.top?1.45:1.12;s.l.forEach((q,j)=>{const k=first||same?1+.12*Math.max(0,Math.sin(cl((t-.4-j*.2)/.35)*Math.PI)):back((t-.3-j*.12)/.32);if(k<=0)return;g+=`<g transform="translate(${j%2?780:290} ${ly+Math.floor(j/2)*h})"><g transform="scale(${k*z}) rotate(${Math.sin(abs*2.6+j)*2.2})">${q[1]}</g><text y=${s.top?140:112} text-anchor=middle font-size=${s.top?46:38} font-weight=600 fill="#111" opacity=${cl(k)}>${q[0]}</text></g>`})}
+const k=first?1:back((t-.15)/.3);if(k>0)g+=cap(s.cap,cy,78,k);
+document.getElementById('r').innerHTML=`<svg width=1080 height=1920 viewBox="0 0 1080 1920">${defs}${g}</svg>`}
+</script>
