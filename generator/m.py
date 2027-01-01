@@ -10,7 +10,7 @@ with sync_playwright() as p:
             d=g.evaluate(f"dur('{v}')")
             for t in ((0,d-.8) ):
                 g.evaluate(f"draw('{v}',{t})");g.screenshot(path=f"m{n:02}.png");n+=1
-        g.evaluate("draw('06-three-tips',7)");g.screenshot(path="m18.png")
+        g.evaluate("draw('17-beginner-mistakes',7)");g.screenshot(path="m18.png")
         subprocess.run("ffmpeg -y -v error -framerate 1 -i m%02d.png -vf scale=270:-1,tile=7x3 -frames:v 1 msheet.png",shell=True)
     else:
         a,m=int(sys.argv[1]),int(sys.argv[2])
